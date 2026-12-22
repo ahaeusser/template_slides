@@ -21,8 +21,11 @@
     \href{https://orcid.org/}{\faOrcid}}
 
 % ======================================================================
-% SECOND AUTHOR -- independent fictional affiliation and profile links
+% OPTIONAL SECOND AUTHOR
 % ======================================================================
+% \secondauthortrue  % Uncomment to show both authors. Comment out for one.
+
+\ifsecondauthor
 \newcommand{\authortwoname}{Richard Roe}
 \newcommand{\authortwoaffiliation}{Westhaven Technical University \\
     Faculty of Mathematics \\
@@ -36,7 +39,12 @@
     \hspace{0.5em}%
     \href{https://orcid.org/}{\faOrcid}}
 
-% Standard Beamer metadata; the title-page layout uses the fields above.
+% Standard Beamer metadata for the selected authors.
 \author[\authoronename, \authortwoname]{\authoronename \and \authortwoname}
 \institute[]{\authoroneaffiliation \and \authortwoaffiliation}
+\else
+\author{\authoronename}
+\institute[]{\authoroneaffiliation}
+\fi
+
 \date{\today} % Alternatively: \date{\today}

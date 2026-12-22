@@ -22,13 +22,14 @@
     \end{columns}
 \end{frame}
 
-\begin{frame}{Questions}
+\begin{frame}[plain,c]
     \centering
-    \textbf{Thank you for your attention.}
-    \par\bigskip
-    \authoronename{} and \authortwoname
-    \par\medskip
-    {\small\authoroneemail\par\smallskip\authortwoemail\par}
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}%
+        Thank you for your attention.\par}
+    \bigskip
+    {\large\authoronename\ifsecondauthor{} and \authortwoname\fi\par}
+    \vspace{2.5em}
+    {\usebeamerfont{subtitle}\usebeamercolor[fg]{title}Questions?\par}
 \end{frame}
 
 \begin{frame}[t,allowframebreaks]{References}

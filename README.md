@@ -1,174 +1,162 @@
 # LaTeX Beamer slide template
 
-A reusable 16:9 template based on the original slide deck. The Boadilla
-theme, Latin Modern fonts, square bullets, frame-number footer, caption
-styling, and automatic section outlines are retained. The title page is
-left-aligned, and the primary color is SteelBlue (`#4682B4`).
+A 16:9 presentation template with automatic section outlines, layouts for two to five columns, and examples for tables, equations, code, and citations. The Boadilla theme pairs steel-blue headings with Latin Modern text.
 
-## Files
+**[View the full PDF](template_slides.pdf)** · [Quick start](#quick-start) · [Slide examples](#slide-examples) · [Customize the template](#customize-the-template)
 
-```text
-template_slides.tex       Main document and slide order
-config/
-  metadata.tex           Title, subtitle, author, affiliation, contact, date
-  preamble.tex           Packages, existing design, reusable helpers
-  listings.tex           Code-listing style shared with the thesis and papers
-slides/
-  01_basics.tex          Single-column bullets and numbered list
-  02_columns.tex         Nine examples with two through five columns
-  03_elements.tex        Figure, table, equation, citation, icon, and code examples
-  04_blocks.tex          Standard, example, and alert block examples
-  05_closing.tex         Summary, questions, and references
-  06_appendix.tex        Additional material
-references.bib           Fictional bibliography placeholders
-figures/                 Location for your own image files
-```
+Select a slide to enlarge it or its caption to open the LaTeX source.
 
-## Start a new presentation
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/previews/cover.png"><img src="docs/previews/cover.png" alt="Title page with a single author, affiliation and profile links"></a><br>
+      <a href="config/metadata.tex">Title page</a>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/previews/outline.png"><img src="docs/previews/outline.png" alt="Numbered agenda with six sections"></a><br>
+      <a href="template_slides.tex">Section outline</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/previews/table.png"><img src="docs/previews/table.png" alt="A data table alongside a bulleted list"></a><br>
+      <a href="slides/02_columns.tex">Table and text</a>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/previews/blocks.png"><img src="docs/previews/blocks.png" alt="Three equal-height blocks with different amounts of text"></a><br>
+      <a href="slides/04_blocks.tex">Equal-height blocks</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/previews/icons.png"><img src="docs/previews/icons.png" alt="Font Awesome icons with their LaTeX commands"></a><br>
+      <a href="slides/03_elements.tex">Presentation icons</a>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/previews/code.png"><img src="docs/previews/code.png" alt="An explanation alongside an R regression example"></a><br>
+      <a href="slides/03_elements.tex">Text and code</a>
+    </td>
+  </tr>
+</table>
 
-1. Edit `config/metadata.tex`.
-2. Copy the frames you need from `slides/` and replace the dummy content.
-3. Rename the sections, remove unused examples, and update the inputs in
-   `template_slides.tex` if you add or rename slide files.
-4. Replace figure placeholders and fictional bibliography entries.
-5. Compile `template_slides.tex` from the project root.
+## Quick start
 
-All main example content is generic. The old research figures are retained
-in `figures/` for safekeeping but are not used by the template. They may be
-removed when you no longer need them.
+1. Set the title, author, affiliation, profile links, and date in [config/metadata.tex](config/metadata.tex).
+2. Choose the [slide examples](#slide-examples) you want to keep. Replace the sample text, add images to [figures/](figures/), and update [references.bib](references.bib).
+3. Arrange the sections in [template_slides.tex](template_slides.tex). Update the `\input` lines if you rename or remove files.
+4. Compile the main file from the project root with `latexmk`.
 
-## Column examples
-
-| Columns | Examples | Width of each column |
-| --- | --- | --- |
-| 2 | Equal text columns | 0.48 / 0.48 |
-| 2 | Narrow text and wide figure | 0.28 / 0.68 |
-| 2 | Wide table and narrow text | 0.62 / 0.34 |
-| 3 | Text; figures above text | 0.31 each |
-| 4 | Text; figures with short labels | 0.23 each |
-| 5 | Short bullets; figures with short labels | 0.18 each |
-
-Widths are fractions of `\textwidth`. Each layout reserves space for gaps.
-`columns[T,onlytextwidth]` keeps content top-aligned within the existing
-slide margins. Use `\linewidth` when sizing an image inside a column.
-Keep text short in four- and five-column examples to retain the original
-body font size.
-
-## Figures
-
-The template builds without any external figures. Replace a command such as
-
-```latex
-\figureplaceholder[4cm]{Figure placeholder}
-```
-
-with your own image:
-
-```latex
-\includegraphics[width=\linewidth,height=4cm,keepaspectratio]
-    {figures/your-figure.pdf}
-```
-
-The optional argument of `\figureplaceholder` controls its height.
-
-## Build
-
-Use pdfLaTeX and BibTeX, matching the original setup. With a TeX distribution
-and latexmk installed, run from this folder:
-
-```text
+```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error template_slides.tex
 ```
 
-Alternatively, run:
+The result is [template_slides.pdf](template_slides.pdf). The examples compile with built-in figure placeholders, so you can try the template before adding any images.
 
-```text
+<details>
+<summary>Build with pdfLaTeX and BibTeX without latexmk</summary>
+
+```sh
 pdflatex template_slides.tex
 bibtex template_slides
 pdflatex template_slides.tex
 pdflatex template_slides.tex
 ```
 
-The result is `template_slides.pdf`. Compile the main file, rather than an
-individual file in `slides/`. Repeat the complete build when changing the
-bibliography or sections so citations, outlines, and total frame counts
-update correctly.
+Repeat the full sequence after changing sections or references to refresh the outlines, citations, and frame count.
 
-## Code listings
+</details>
 
-The "Text and code" example in `slides/03_elements.tex` pairs explanatory
-text on the left with an R listing on the right. The `rcode` style in
-`config/listings.tex` is copied from `doctoral_thesis/config/formatting.tex`
-and matches the style in `echos_review` and `echos_benchmark`.
+## Slide examples
 
-Listings use Source Code Pro at `\footnotesize`, a light-gray background,
-no visible border, no line numbers, and no syntax coloring. They preserve
-indentation and wrap long lines. The `listings` and `sourcecodepro` packages
-must be available in your TeX installation.
+| Source | Examples |
+| --- | --- |
+| [01_basics.tex](slides/01_basics.tex) | Single-column slides, square bullets, and numbered lists |
+| [02_columns.tex](slides/02_columns.tex) | Nine layouts with two to five columns for text, figures, and tables |
+| [03_elements.tex](slides/03_elements.tex) | Figures, tables, equations, citations, icon galleries, and code |
+| [04_blocks.tex](slides/04_blocks.tex) | Standard, example, and alert blocks, including equal-height rows |
+| [05_closing.tex](slides/05_closing.tex) | Summary, thank-you slide, and bibliography |
+| [06_appendix.tex](slides/06_appendix.tex) | Supplementary slides |
 
-Frames containing a `lstlisting` environment must use `[fragile]`, as in
-`\begin{frame}[t,fragile]{Text and code}`. Keep `\end{frame}` on its own
-line. Select a different language with `language=Python`, for example, or
-reuse `style=rcode` with an external file via `\lstinputlisting`.
-Use `\lstinline|code|` for inline code with the same style.
+## Customize the template
 
-## Icons on content slides
+### Authors and profile links
 
-Two three-column icon galleries in `slides/03_elements.tex` demonstrate
-practical presentation and research uses. The first covers pros/cons,
-high/medium/low levels, trends, call-outs, cautions, objectives, and questions.
-The second covers papers, books, teaching, experiments, research teams,
-Python, R, source code, terminal commands, databases, and linked social icons.
+The title page shows **one author by default**. In [config/metadata.tex](config/metadata.tex), remove the leading `%` from the following line to show two authors side by side. Add it back to return to one author.
 
-Each icon has a short label and its LaTeX command. The slides also demonstrate
-inline icons, custom bullet labels, and clickable links. Both slides identify
-Font Awesome 5 as the icon source. The `fontawesome5` package is already
-loaded in `config/preamble.tex`; `\iconexample{\faIconName}{Label}` adds a
-gallery row with its command displayed underneath.
+```latex
+% \secondauthortrue
+```
 
-## Title-page authors and social links
+Edit the `authorone...` and `authortwo...` fields independently. Replace the default GitHub, LinkedIn, and ORCID URLs in `\href` with each author's profile links. Recompiling updates the title page, thank-you slide, and PDF author metadata.
 
-Two authors appear side by side in separate, left-aligned columns. Each
-column contains the author's name, social icons, individual affiliation,
-and a clickable email directly below the affiliation. Names and email
-addresses have no numeric markers or footnotes. John Doe and Richard Roe
-use fictional university, faculty, and institute placeholders.
+### Equal-height blocks
 
-Edit the independent `authorone...` and `authortwo...` fields in
-`config/metadata.tex` to change names, affiliations, email addresses, and
-profile links. Both authors can also use the same affiliation if needed.
+For two columns, give `\twoequalblockcolumns` one `{heading}{body}` pair per column.
 
-Small Font Awesome 5 icons after each author name link to the general GitHub,
-LinkedIn, and ORCID websites. Edit the `\href` URLs in `config/metadata.tex` to
-point to your own profiles. The icons use the existing steel-blue link color.
-The `fontawesome5` package must be available in your TeX installation.
-The ORCID icon uses `\faOrcid`.
+```latex
+\begin{frame}[t]{Study design}
+    \twoequalblockcolumns
+        {Data}{Monthly sales from 24 stores.}
+        {Method}{Fit a separate model for each store and compare forecasts
+                  against the final three months of sales.}
+\end{frame}
+```
 
-## Slide footer
+The tallest body sets the row height. Shorter blocks keep their text at the top. Keep headings on one line. For three columns, use `\equalblockcolumns` and add a third pair for the alert block.
 
-Every slide shows only the current/total frame number at bottom-right.
-There is no footer date. The date from `config/metadata.tex` appears only
-in the main title-page layout.
+### Column widths and figures
 
-## Design settings
+The examples use `columns[T,onlytextwidth]` to align the tops of columns and leave space between them. Widths below are fractions of `\textwidth`.
 
-Design settings are grouped in `config/preamble.tex`. Change the
-`steelblue` color definition there to update the primary color. Standard
-blocks use a steel-blue header with a light body. Example and alert blocks
-keep the theme's green and red accents. The title-page template aligns the
-title, subtitle, author, affiliation, and date to the left.
+| Columns | Layout | Widths |
+| ---: | --- | --- |
+| 2 | Equal text columns | 0.48 each |
+| 2 | Text and a wide figure | 0.28 / 0.68 |
+| 2 | Wide table and text | 0.62 / 0.34 |
+| 3 | Text or figures above text | 0.31 each |
+| 4 | Text or figures with short labels | 0.23 each |
+| 5 | Short bullets or figures with labels | 0.18 each |
 
-The title-page title uses `\huge` and the subtitle uses `\Large`. Their
-font sizes are configured separately from content-slide headings.
+Use `\figureplaceholder[4cm]{Figure placeholder}` to reserve space. The optional argument sets the height. To add an image, replace the placeholder with the following command. The image fits the current column and keeps its aspect ratio.
 
-Each slide heading shows the current section in a smaller line above the
-bold frame title. For example, a slide in `\section{Basic slides}` with
-`\begin{frame}{Single-column layout}` automatically shows "Basic slides"
-above "Single-column layout". Outline slides show only the bold title
-"Outline", without a section label. Use `\outlineframe` for a full agenda
-and `\outlineframe[currentsection]` for a section agenda. The presentation
-title page keeps its separate layout. An optional `\framesubtitle{Custom label}` overrides the automatic
-section label for an individual frame.
+```latex
+\includegraphics[width=\linewidth,height=4cm,keepaspectratio]
+    {figures/your-figure.pdf}
+```
 
-Content and metadata can be edited independently of those settings. Section outline
-slides still appear automatically, and appendix slides retain frame numbers.
+### Code and icons
+
+**Code.** The `rcode` style in [config/listings.tex](config/listings.tex) uses Source Code Pro at `\footnotesize` on a light-gray background. It preserves indentation and wraps long lines. The template loads `listings` and `sourcecodepro` in the preamble.
+
+- Use `\begin{frame}[t,fragile]{Text and code}` for frames containing `lstlisting`. Keep `\end{frame}` on its own line.
+- Set `language=Python` to change languages, or use `\lstinputlisting[style=rcode]{script.R}` for an external R file.
+- Use `\lstinline|code|` for inline code.
+
+**Icons.** The two [Font Awesome 5 galleries](slides/03_elements.tex) pair each icon with its LaTeX command. Use `\iconexample{\faThumbsUp}{Pros}` for a gallery row, `\faThumbsUp` inline, or `\item[\faThumbsUp]` for a custom bullet. The template loads `fontawesome5`, including `\faOrcid`.
+
+### Theme and navigation
+
+Edit [config/preamble.tex](config/preamble.tex) to change the theme without editing slide content.
+
+| Setting | Default |
+| --- | --- |
+| Primary color | `steelblue` (`#4682B4`) for headings, links, and standard blocks. Example and alert blocks use green and red. |
+| Title page | Left-aligned `\huge` title and `\Large` subtitle. The date appears only here. |
+| Slide headings | The section name appears above the frame title. Use `\framesubtitle{Custom label}` to override it on one slide. |
+| Agenda | `\outlineframe` shows the full outline. Each section starts with `\outlineframe[currentsection]` to highlight the current section. |
+| Footer | Current and total frame numbers at bottom right, including the appendix. The thank-you slide shows only the message, author names, and “Questions?” |
+
+<details>
+<summary>Refresh the README previews</summary>
+
+After rebuilding the PDF, run this PowerShell snippet from the project root with Poppler's `pdftoppm` on your path. Adjust the page numbers if you reorder the slides.
+
+```powershell
+$pages = @{ cover = 1; outline = 2; table = 9; icons = 21; code = 23; blocks = 28 }
+foreach ($name in $pages.Keys) {
+    $page = $pages[$name]
+    pdftoppm -scale-to 960 -png -singlefile -f $page -l $page template_slides.pdf "docs/previews/$name"
+}
+```
+
+</details>

@@ -66,3 +66,47 @@
         \end{column}
     \end{columns}
 \end{frame}
+
+\begin{frame}[t]{Equal-height blocks in columns}
+    % Each {heading}{body} pair fills one column. The tallest body sets the height.
+    \equalblockcolumns
+        {Standard block}{
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            \begin{itemize}
+                \item Sed do eiusmod tempor.
+            \end{itemize}
+        }
+        {Example block}{
+            Ut enim ad minim veniam, quis nostrud exercitation.
+            \begin{itemize}
+                \item Duis aute irure dolor.
+                \item In voluptate velit esse.
+                \item Cillum dolore eu fugiat nulla pariatur.
+            \end{itemize}
+        }
+        {Alert block}{
+            Excepteur sint occaecat cupidatat non proident.
+            \begin{itemize}
+                \item Sunt in culpa officia.
+                \item Deserunt mollit anim.
+            \end{itemize}
+        }
+\end{frame}
+
+\begin{frame}[t]{Two equal-height blocks in columns}
+    \twoequalblockcolumns
+        {Standard block}{
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            \begin{itemize}
+                \item Sed do eiusmod tempor incididunt.
+                \item Ut labore et dolore magna aliqua.
+                \item Ut enim ad minim veniam, quis nostrud exercitation.
+            \end{itemize}
+        }
+        {Example block}{
+            Duis aute irure dolor in reprehenderit in voluptate velit esse.
+            \begin{itemize}
+                \item Cillum dolore eu fugiat nulla pariatur.
+            \end{itemize}
+        }
+\end{frame}
